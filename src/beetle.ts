@@ -1,7 +1,7 @@
 import * as ex from 'excalibur';
 import { Resources } from './resources';
 import { DirtGrid } from './dirt-grid';
-import { EasingFunctions, RotationType, Vector } from 'excalibur';
+import { RotationType, Vector } from 'excalibur';
 
 export class Beetle extends ex.Actor {
     animation!: ex.Animation;
@@ -9,7 +9,7 @@ export class Beetle extends ex.Actor {
     moving: boolean = false;
 
     constructor(public tileX: number, public tileY: number, private grid: DirtGrid) {
-        const worldPosFromTile = grid.background.getTile(tileX, tileY).pos;
+        const worldPosFromTile = grid.background.getTile(tileX, tileY)!.pos;
         super({
             name: 'Beetle',
             pos: worldPosFromTile.add(ex.vec(32, 32)) // shift half a tile from the top left
@@ -39,20 +39,20 @@ export class Beetle extends ex.Actor {
         engine.input.keyboard.on("hold", (evt) => {
             let dir = Vector.Down;
             switch (evt.key) {
-                case ex.Input.Keys.A:
-                case ex.Input.Keys.Left:
+                case ex.Keys.A:
+                case ex.Keys.Left:
                     dir = Vector.Left;
                     break;
-                case ex.Input.Keys.D:
-                case ex.Input.Keys.Right:
+                case ex.Keys.D:
+                case ex.Keys.Right:
                     dir = Vector.Right;
                     break;
-                case ex.Input.Keys.S:
-                case ex.Input.Keys.Down:
+                case ex.Keys.S:
+                case ex.Keys.Down:
                     dir = Vector.Down;
                     break;
-                case ex.Input.Keys.W:
-                case ex.Input.Keys.Up:
+                case ex.Keys.W:
+                case ex.Keys.Up:
                     dir = Vector.Up;
                     break;
                 default:
@@ -88,16 +88,16 @@ export class Beetle extends ex.Actor {
                 Math.atan2(direction.y, direction.x),
                 Math.PI * 4,
                 RotationType.ShortestPath
-            ).easeTo(
+            ).moveTo({
                 // Tile pos is the world pixel position of the tile
-                futureTile.pos.add(ex.vec(32, 32)),
-                500,
-                EasingFunctions.EaseInOutCubic
-            ).callMethod(() => {
+                pos: futureTile.pos.add(ex.vec(32, 32)),
+                duration: 500,
+                easing: ex.easeInOutCubic
+            }).callMethod(() => {
                 this.moving = false;
             });
         } else {
-            if (!Resources.ClankSound.isPlaying() && !this.moving) {
+            if (!Resources.ClankSound.isPlaying && !this.moving) {
                 Resources.ClankSound.play();
             }
         }

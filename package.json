@@ -9,10 +9,13 @@
   "author": "Erik Onarheim",
   "license": "BSD-2-Clause",
   "devDependencies": {
-    "parcel": "2.11.0",
-    "typescript": "5.3.3"
+    "parcel": "2.16.4",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
   },
   "dependencies": {
-    "excalibur": "0.29.0"
+    "excalibur": "1.0.1"
   }
 }

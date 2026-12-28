@@ -1,6 +1,6 @@
 import * as ex from 'excalibur';
 import { Level } from './level';
-import { Resources } from './resources';
+import { loader } from './resources';
 
 const engine = new ex.Engine({
     width: 600,
@@ -13,10 +13,5 @@ const engine = new ex.Engine({
 const level = new Level();
 engine.addScene("main", level);
 engine.goToScene("main");
-
-const loader = new ex.Loader();
-for (const resource of Object.values(Resources)) {
-    loader.addResource(resource);
-}
 
 engine.start(loader);

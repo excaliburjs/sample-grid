@@ -15,7 +15,8 @@ export class DirtGrid {
             rows: 10,
             columns: 10,
             tileWidth: 64,
-            tileHeight: 64
+            tileHeight: 64,
+            renderFromTopOfGraphic: true
         });
         this.foreground.z = 0;
 
@@ -29,7 +30,8 @@ export class DirtGrid {
             rows: 10,
             columns: 10,
             tileWidth: 64,
-            tileHeight: 64
+            tileHeight: 64,
+            renderFromTopOfGraphic: true
         });
         this.background.z = -1;
         for (let tile of this.background.tiles) {
@@ -41,6 +43,6 @@ export class DirtGrid {
     }
 
     digTile(tileX: number, tileY: number) {
-        this.foreground.getTile(tileX, tileY).clearGraphics();
+        this.foreground.getTile(tileX, tileY)?.clearGraphics();
     }
 }

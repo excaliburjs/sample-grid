@@ -18,3 +18,8 @@ export const Resources = {
     ClankSound: new ex.Sound(clankMp3Source, clankWavSource),
 }
 
+export const loader = new ex.Loader();
+for (const resource of Object.values(Resources)) {
+    loader.addResource(resource);
+}
+
